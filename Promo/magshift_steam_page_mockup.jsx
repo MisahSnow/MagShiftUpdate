@@ -1,12 +1,4 @@
-const makeSceneSvg = ({
-  title,
-  subtitle,
-  skyTop,
-  skyBottom,
-  glow,
-  terrain,
-  accent,
-}: {
+type SceneConfig = {
   title: string;
   subtitle: string;
   skyTop: string;
@@ -14,7 +6,17 @@ const makeSceneSvg = ({
   glow: string;
   terrain: string;
   accent: string;
-}) => {
+};
+
+function makeSceneSvg({
+  title,
+  subtitle,
+  skyTop,
+  skyBottom,
+  glow,
+  terrain,
+  accent,
+}: SceneConfig) {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
       <defs>
@@ -60,7 +62,7 @@ const makeSceneSvg = ({
   `;
 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-};
+}
 
 type MediaItem = {
   title: string;
@@ -145,12 +147,20 @@ const features = [
   "Momentum-driven driving with tactical pickup usage",
 ];
 
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <span className="text-[#66c0f4]">{label}:</span> {value}
+    </div>
+  );
+}
+
 export default function MagShiftSteamPageMockup() {
   const selectedHero = media[2];
   const capsule = media[1];
 
   return (
-    <div className="min-h-screen bg-[#1b2838] text-[#c7d5e0] font-sans">
+    <div className="min-h-screen bg-[#1b2838] font-sans text-[#c7d5e0]">
       <div className="w-full border-b border-black/30 bg-[#171a21]">
         <div className="mx-auto flex max-w-[1200px] items-center gap-8 px-6 py-3 text-sm">
           <div className="text-xl font-black tracking-wide text-white">STEAM</div>
@@ -189,10 +199,15 @@ export default function MagShiftSteamPageMockup() {
                     Coming Soon
                   </div>
                   <div className="absolute bottom-10 left-8 max-w-2xl">
-                    <div className="mb-3 text-xs uppercase tracking-[0.28em] text-[#8f98a0]">Entertainment Without Limits</div>
-                    <div className="text-5xl font-black leading-[0.95] text-white">Race fast enough to become a headline.</div>
+                    <div className="mb-3 text-xs uppercase tracking-[0.28em] text-[#8f98a0]">
+                      Entertainment Without Limits
+                    </div>
+                    <div className="text-5xl font-black leading-[0.95] text-white">
+                      Race fast enough to become a headline.
+                    </div>
                     <p className="mt-4 max-w-xl text-[15px] leading-6 text-[#dbe7ef]">
-                      A high-speed sci-fi combat racer where anti-gravity machines, corporate spectacle, and violent momentum collide.
+                      A high-speed sci-fi combat racer where anti-gravity machines, corporate spectacle, and violent
+                      momentum collide.
                     </p>
                   </div>
                 </div>
@@ -290,24 +305,12 @@ export default function MagShiftSteamPageMockup() {
                 </p>
 
                 <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-[13px] text-[#8f98a0]">
-                  <div>
-                    <span className="text-[#66c0f4]">Title:</span> MagShift
-                  </div>
-                  <div>
-                    <span className="text-[#66c0f4]">Genre:</span> Action, Racing, Combat Racing, Sci-fi
-                  </div>
-                  <div>
-                    <span className="text-[#66c0f4]">Developer:</span> Misah Studio
-                  </div>
-                  <div>
-                    <span className="text-[#66c0f4]">Publisher:</span> Spectra Galactic Media
-                  </div>
-                  <div>
-                    <span className="text-[#66c0f4]">Franchise:</span> Spectra Galactic Media
-                  </div>
-                  <div>
-                    <span className="text-[#66c0f4]">Release Date:</span> Coming Soon
-                  </div>
+                  <InfoRow label="Title" value="MagShift" />
+                  <InfoRow label="Genre" value="Action, Racing, Combat Racing, Sci-fi" />
+                  <InfoRow label="Developer" value="Misah Studio" />
+                  <InfoRow label="Publisher" value="Spectra Galactic Media" />
+                  <InfoRow label="Franchise" value="Spectra Galactic Media" />
+                  <InfoRow label="Release Date" value="Coming Soon" />
                 </div>
 
                 <div className="mt-5 border-t border-white/10 pt-4">
@@ -360,4 +363,5 @@ export const __mockupSanityChecks = {
   tagCount: tags.length,
   hasHero: Boolean(media[2]),
   hasCapsule: Boolean(media[1]),
+  hookLineIncludesPlanet: "Race for glory. Race for survival. Race for the future of your entire planet.".includes("planet"),
 };

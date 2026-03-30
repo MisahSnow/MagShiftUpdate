@@ -2,4 +2,4 @@
 
 Release artifacts for MagShift updater.
 
-This repository stores packaged game builds uploaded as GitHub Releases.
+This repository stores packaged game builds.
